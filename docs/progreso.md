@@ -37,10 +37,19 @@
 
 Todo está en estado **borrador piloto**: no revisado por una persona y sin códigos OA verificados.
 
+### App web (`apps/web`) — primera sección jugable
+- Portada en 3D en vivo con logo, botón Jugar y aviso de partida local.
+- Creador de avatar: vista 360° (botones y arrastre), pestañas Rostro, Ojos, Pelo, Ropa, Calzado y Extras, alias ficticio generado y guardado local.
+- Plaza central: isla con playa, puente arqueado con faroles, plaza con rosa de los vientos, gran árbol lavanda con farolillos y casa del árbol, mesetas con casas y cascadas, islas flotantes, nubes y agua animada.
+- Jugador en tercera persona: caminar, correr, saltar, colisiones con tronco/mesetas/faroles, sin caer al agua, cámara con giro, zoom y anti-colisión. Teclado y joystick táctil.
+- Mascota inicial (zorrito) que sigue al jugador.
+- HUD: alias, nivel y XP, monedas y cristales reales de la billetera, menú con ajustes (reducir movimiento, tamaño de texto, calidad).
+- Todos los modelos son piezas PROVISIONALES hechas por código; se reemplazan por arte final sin cambiar la lógica.
+
 ## Pendiente (siguiente)
 1. Completar ítems de Lenguaje, Inglés y Ciencias hasta 12 por habilidad (96 más), con revisión humana.
 2. Verificar objetivos OA en curriculumnacional.cl y registrar código, curso, versión y URL.
-3. `apps/web`: plaza 3D, avatar, HUD, portales e interfaz de los tres minijuegos sobre estas reglas.
+3. Portales e interfaz de los tres minijuegos; isla personal.
 4. Persistencia local de demostración (perfil, billetera, estado de aprendizaje) y panel adulto con datos ficticios.
 5. Misiones (diarias/semanales/académicas), logros e hitos.
 6. Glosario y buscador de contenidos.

@@ -10,7 +10,8 @@ Videojuego web educativo para niños de 10–14 años (español de Chile). Espec
 ## Estructura
 - `packages/game-core` — reglas puras y deterministas: motor adaptativo (`src/adaptive`), economía (`src/economy`), minijuegos (`src/minigames`). Sin dependencias de navegador ni servidor.
 - `packages/content` — base de conocimientos versionada (JSON + plantillas matemáticas) y validador.
-- Pendiente: `apps/web` (Three.js/R3F), `apps/server`, `packages/ui`, `assets`.
+- `apps/web` — demo jugable (Vite + React Three Fiber): portada, creador de avatar, plaza 3D. `npm run dev`.
+- Pendiente: `apps/server`, `packages/ui`, `assets`.
 
 ## Reglas permanentes
 - Funciones puras que devuelven estado nuevo; todo estado debe sobrevivir `JSON.parse(JSON.stringify(x))`.
