@@ -1,0 +1,24 @@
+{
+  "name": "nexoria",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NEXORIA: videojuego web educativo (nombre de trabajo)",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "content:validate": "vitest run packages/content"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

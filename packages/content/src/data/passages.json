@@ -1,0 +1,10 @@
+[
+  { "id": "pas.es.faro", "title": "El faro de Isla Coral", "genre": "narrativo", "language": "es-CL",
+    "text": "Cada tarde, a las seis, Rayén subía los cuarenta y dos escalones del faro con su abuelo. Él limpiaba el vidrio de la lámpara mientras ella anotaba en un cuaderno verde cuántos barcos veía pasar. Un jueves de invierno, la niebla cubrió la bahía y Rayén no pudo contar ni uno. Su abuelo encendió la lámpara antes de lo habitual y la hizo girar despacio. «Hoy los barcos no nos ven a nosotros —dijo—, pero necesitan ver la luz». Rayén cerró el cuaderno y se quedó mirando el haz que cortaba la niebla." },
+  { "id": "pas.es.chungungo", "title": "El chungungo", "genre": "informativo", "language": "es-CL",
+    "text": "El chungungo es la nutria marina más pequeña del mundo y vive en las costas rocosas del Pacífico sudamericano. Pasa gran parte del día en el agua buscando cangrejos, peces y moluscos, y descansa en grietas entre las rocas, cerca de la orilla. A diferencia de otras nutrias, rara vez se aleja más de unos cien metros de la costa. Su pelaje denso lo protege del agua fría. La contaminación del mar y la destrucción de las zonas rocosas amenazan sus refugios, por lo que está protegido por ley en Chile." },
+  { "id": "pas.en.market", "title": "At the market", "genre": "cotidiano", "language": "en",
+    "text": "On Saturday, Leo goes to the market with his mother. They buy apples, bread and cheese. Leo carries the bag because his mother has a heavy box of tomatoes. At the end, Leo buys a small blue kite with his own money." },
+  { "id": "pas.en.island", "title": "The island garden", "genre": "narrativo", "language": "en",
+    "text": "Mia lives on a small island. Every morning she waters the plants in her garden. There are red flowers, green beans and a big lemon tree. Her cat, Pepper, sleeps under the tree because it is cool there. In the afternoon, Mia and Pepper walk to the beach." }
+]

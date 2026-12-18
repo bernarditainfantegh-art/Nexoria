@@ -1,0 +1,177 @@
+[
+  { "skillId": "len.info_explicita", "title": "Buscar pistas escritas", "keyIdea": "La respuesta está escrita en el texto. Identifica la palabra clave de la pregunta y búscala en el texto.",
+    "examples": [
+      { "problem": "Texto: «Tomás plantó un limonero junto a la reja el martes». Pregunta: ¿Qué día plantó Tomás el limonero?", "solution": "La palabra clave es «día». En el texto aparece «el martes». Respuesta: el martes." },
+      { "problem": "Texto: «El puerto tenía tres grúas azules y una roja». Pregunta: ¿Cuántas grúas azules había?", "solution": "Buscamos «azules»: «tres grúas azules». Respuesta: tres." }
+    ],
+    "commonErrors": [
+      { "id": "responde_con_opinion", "description": "Responder con lo que uno cree y no con lo que dice el texto.", "tip": "Antes de responder, señala la oración exacta donde está la respuesta." },
+      { "id": "dato_cercano", "description": "Elegir un dato que aparece cerca pero responde otra pregunta.", "tip": "Comprueba que tu dato responde exactamente lo que se pregunta (quién, cuándo, dónde, cuántos)." }
+    ],
+    "scaffolds": ["¿Qué palabra de la pregunta te ayuda a buscar?", "Busca esa palabra en el texto.", "Lee la oración completa donde aparece."] },
+
+  { "skillId": "len.inferencia", "title": "Leer entre líneas", "keyIdea": "Inferir es unir una pista del texto con lo que ya sabes para llegar a una conclusión que el texto no dice directamente.",
+    "examples": [
+      { "problem": "«Martina cerró el paraguas y se sacudió las botas en la entrada». ¿Cómo estaba el tiempo afuera?", "solution": "Pistas: paraguas y botas mojadas. Lo que sé: el paraguas se usa con lluvia. Conclusión: estaba lloviendo." },
+      { "problem": "«Al ver la nota, Diego guardó el cuaderno en silencio y no quiso cenar». ¿Cómo se sentía Diego?", "solution": "Pistas: guardó el cuaderno en silencio y no quiso cenar. Conclusión probable: estaba triste o decepcionado por la nota." }
+    ],
+    "commonErrors": [
+      { "id": "sin_evidencia", "description": "Inventar una conclusión que ninguna pista apoya.", "tip": "Pregúntate: ¿qué palabras del texto me hacen pensar esto?" },
+      { "id": "literal", "description": "Repetir algo que el texto dice en vez de concluir algo nuevo.", "tip": "Una inferencia agrega una idea que no está escrita tal cual." }
+    ],
+    "scaffolds": ["¿Qué pistas da el texto?", "¿Qué sabes tú sobre esas pistas?", "Une ambas cosas: ¿qué conclusión sacas?"] },
+
+  { "skillId": "len.idea_principal", "title": "¿De qué trata todo el texto?", "keyIdea": "La idea principal resume lo más importante del texto; los detalles la explican o la apoyan.",
+    "examples": [
+      { "problem": "Un párrafo cuenta que los pingüinos de Humboldt anidan en la costa, que comen peces pequeños y que su población disminuye por la pesca excesiva.", "solution": "Todos los detalles hablan del pingüino de Humboldt y su situación. Idea principal: el pingüino de Humboldt vive en nuestra costa y está amenazado." },
+      { "problem": "Un texto describe cómo preparar sopaipillas: ingredientes, amasado y fritura.", "solution": "Idea principal: cómo se preparan las sopaipillas. Los ingredientes y pasos son detalles." }
+    ],
+    "commonErrors": [
+      { "id": "detalle_como_idea", "description": "Elegir un detalle interesante como si fuera la idea principal.", "tip": "Comprueba si la opción abarca todo el texto o solo una parte." },
+      { "id": "demasiado_general", "description": "Elegir una idea tan amplia que podría servir para muchos textos.", "tip": "La idea principal debe nombrar el tema concreto del texto." }
+    ],
+    "scaffolds": ["¿De qué o de quién habla el texto?", "¿Qué dice de eso la mayoría de las oraciones?", "Escribe una oración que junte ambas cosas."] },
+
+  { "skillId": "len.vocabulario_contexto", "title": "Detective de palabras", "keyIdea": "Las palabras que rodean a una palabra desconocida dan pistas sobre su significado.",
+    "examples": [
+      { "problem": "«El camino era tan angosto que solo cabía una bicicleta». ¿Qué significa «angosto»?", "solution": "Pista: solo cabía una bicicleta. Significa estrecho." },
+      { "problem": "«Después de la caminata, el perro estaba exhausto y se durmió de inmediato». ¿Qué significa «exhausto»?", "solution": "Pistas: caminata y se durmió de inmediato. Significa muy cansado." }
+    ],
+    "commonErrors": [
+      { "id": "parecido_sonoro", "description": "Elegir una palabra que suena parecido pero significa otra cosa.", "tip": "Reemplaza la palabra por tu opción y lee si la oración tiene sentido." },
+      { "id": "ignora_contexto", "description": "Responder sin leer la oración completa.", "tip": "Lee la oración anterior y la siguiente." }
+    ],
+    "scaffolds": ["Lee toda la oración.", "¿Qué otras palabras te dan una pista?", "Prueba reemplazar la palabra por tu respuesta."] },
+
+  { "skillId": "mat.valor_posicional", "title": "Cada dígito en su lugar", "keyIdea": "El valor de un dígito depende de su posición: en 4.352, el 3 vale 300 porque está en las centenas.",
+    "examples": [
+      { "problem": "¿Cuánto vale el 7 en 27.145?", "solution": "Posiciones desde la derecha: unidades 5, decenas 4, centenas 1, unidades de mil 7. El 7 vale 7.000." },
+      { "problem": "¿Cuánto vale el 6 en 3,62?", "solution": "Después de la coma: décimos 6, centésimos 2. El 6 vale 6 décimos, es decir 0,6." }
+    ],
+    "commonErrors": [
+      { "id": "valor_absoluto", "description": "Responder solo el dígito (7) en lugar de su valor (7.000).", "tip": "Pregúntate en qué posición está y cuántos ceros le corresponden." },
+      { "id": "posicion_corrida", "description": "Contar posiciones desde la izquierda.", "tip": "Las posiciones se cuentan desde la coma o desde la derecha." }
+    ],
+    "scaffolds": ["Escribe el número en una tabla de posiciones.", "¿En qué columna está el dígito?", "Multiplica el dígito por el valor de esa columna."] },
+
+  { "skillId": "mat.fracciones_equivalentes", "title": "Misma cantidad, otro nombre", "keyIdea": "Si multiplicas o divides numerador y denominador por el mismo número, obtienes una fracción equivalente.",
+    "examples": [
+      { "problem": "Completa: 2/3 = ?/12", "solution": "3 × 4 = 12, así que multiplicamos también el numerador: 2 × 4 = 8. Respuesta: 8/12." },
+      { "problem": "Simplifica 15/20.", "solution": "15 y 20 se pueden dividir por 5: 15 ÷ 5 = 3 y 20 ÷ 5 = 4. Respuesta: 3/4." }
+    ],
+    "commonErrors": [
+      { "id": "suma_en_vez_de_multiplicar", "description": "Sumar el mismo número arriba y abajo (2/3 → 11/12).", "tip": "Equivalente significa multiplicar o dividir por el mismo número, nunca sumar." },
+      { "id": "solo_denominador", "description": "Cambiar solo el denominador.", "tip": "Lo que haces abajo, hazlo también arriba." }
+    ],
+    "scaffolds": ["¿Por qué número se multiplicó el denominador?", "Multiplica el numerador por ese mismo número.", "Dibuja ambas fracciones para comparar."] },
+
+  { "skillId": "mat.decimales_operaciones", "title": "Comas en fila", "keyIdea": "Para sumar o restar decimales, alinea las comas para que décimos queden con décimos y centésimos con centésimos.",
+    "examples": [
+      { "problem": "3,5 + 1,25", "solution": "Completamos con cero: 3,50 + 1,25 = 4,75." },
+      { "problem": "6 − 2,4", "solution": "6 es 6,0. 6,0 − 2,4 = 3,6." }
+    ],
+    "commonErrors": [
+      { "id": "suma_como_enteros", "description": "Sumar las partes decimales como si fueran enteros (0,5 + 0,25 = 0,30).", "tip": "Completa con ceros para que ambos tengan la misma cantidad de decimales." },
+      { "id": "olvida_coma", "description": "Olvidar la coma en el resultado.", "tip": "La coma del resultado va alineada con las demás." }
+    ],
+    "scaffolds": ["Escribe los números uno bajo el otro con las comas alineadas.", "Completa con ceros los lugares vacíos.", "Opera como con números naturales y baja la coma."] },
+
+  { "skillId": "mat.porcentajes", "title": "Porcentajes sin miedo", "keyIdea": "Un porcentaje es una fracción de 100: 25% = 25/100 = 1/4. Para calcular un porcentaje, multiplica la cantidad por esa fracción.",
+    "examples": [
+      { "problem": "¿Cuánto es el 25% de $8.000?", "solution": "25% = 1/4. 8.000 ÷ 4 = 2.000. Respuesta: $2.000." },
+      { "problem": "¿Cuánto es el 15% de 60?", "solution": "10% de 60 = 6 y 5% = 3. 6 + 3 = 9." }
+    ],
+    "commonErrors": [
+      { "id": "divide_por_porcentaje", "description": "Dividir la cantidad por el porcentaje (60 ÷ 15 = 4).", "tip": "El porcentaje indica partes de cien: divide por 100 y multiplica por el porcentaje." },
+      { "id": "confunde_porcentaje_con_cantidad", "description": "Responder el número del porcentaje como si fuera la cantidad.", "tip": "Pregúntate si tu respuesta es razonable comparada con la cantidad total." }
+    ],
+    "scaffolds": ["¿Qué fracción es ese porcentaje?", "Calcula el 10% primero.", "Combina los porcentajes conocidos (10%, 5%, 50%…)."] },
+
+  { "skillId": "ing.vocabulario", "title": "Palabras en su lugar", "keyIdea": "Muchas palabras en inglés se entienden mirando la situación: dónde estamos, qué hacen las personas y qué objetos aparecen.",
+    "examples": [
+      { "problem": "«I drink water from a ___». Opciones: cup / chair", "solution": "Bebemos de una taza: cup." },
+      { "problem": "«It is cold. Put on your ___». Opciones: jacket / spoon", "solution": "Si hace frío, nos ponemos una chaqueta: jacket." }
+    ],
+    "commonErrors": [
+      { "id": "falso_amigo", "description": "Creer que una palabra significa lo mismo que una parecida en español (actually ≠ actualmente).", "tip": "Usa la situación para comprobar el significado." },
+      { "id": "traduccion_literal", "description": "Traducir palabra por palabra sin mirar el sentido de la oración.", "tip": "Lee la oración completa e imagina la escena." }
+    ],
+    "scaffolds": ["¿Dónde ocurre la situación?", "¿Qué palabras ya conoces?", "¿Cuál opción tiene sentido en esa escena?"] },
+
+  { "skillId": "ing.lectura", "title": "Leer en inglés paso a paso", "keyIdea": "Primero busca las palabras que conoces, luego identifica quién hace qué, y vuelve al texto para responder.",
+    "examples": [
+      { "problem": "«Ana has a dog. The dog is brown. It likes the park». ¿De qué color es el perro?", "solution": "«The dog is brown»: café." },
+      { "problem": "Mismo texto. ¿Qué le gusta al perro?", "solution": "«It likes the park»: el parque." }
+    ],
+    "commonErrors": [
+      { "id": "adivina_por_imagen", "description": "Responder solo por la ilustración sin leer el texto.", "tip": "Busca la oración que contiene la respuesta." },
+      { "id": "pronombre", "description": "No reconocer a quién se refiere «it», «she» o «they».", "tip": "Mira el sustantivo que aparece justo antes." }
+    ],
+    "scaffolds": ["Subraya las palabras que conoces.", "¿Quién es el personaje y qué hace?", "Busca la oración que responde la pregunta."] },
+
+  { "skillId": "ing.estructuras", "title": "Construir oraciones", "keyIdea": "En presente simple, con he / she / it el verbo lleva -s: she plays. Usamos «there is» para una cosa y «there are» para varias.",
+    "examples": [
+      { "problem": "My brother ___ (play) football.", "solution": "My brother = he, así que el verbo lleva -s: plays." },
+      { "problem": "There ___ three birds in the tree.", "solution": "Tres pájaros son varios: there are." }
+    ],
+    "commonErrors": [
+      { "id": "falta_s_tercera", "description": "Olvidar la -s con he/she/it (she play).", "tip": "Si el sujeto es una sola persona que no eres tú ni la persona con la que hablas, agrega -s." },
+      { "id": "is_con_plural", "description": "Usar «there is» con plural.", "tip": "Cuenta: ¿una cosa o varias?" }
+    ],
+    "scaffolds": ["¿Quién es el sujeto?", "¿Es una persona/cosa o varias?", "Aplica la regla y lee la oración en voz alta."] },
+
+  { "skillId": "ing.instrucciones", "title": "Sigue la instrucción", "keyIdea": "Las instrucciones en inglés suelen empezar con un verbo: open, close, draw, write, find, choose.",
+    "examples": [
+      { "problem": "«Open the blue door». ¿Qué debes hacer?", "solution": "Open = abrir, blue = azul, door = puerta. Abrir la puerta azul." },
+      { "problem": "«Choose the biggest shell». ¿Cuál concha eliges?", "solution": "Choose = elegir, biggest = la más grande. Eliges la concha más grande." }
+    ],
+    "commonErrors": [
+      { "id": "ignora_adjetivo", "description": "Hacer la acción correcta con el objeto equivocado (ignorar el color o el tamaño).", "tip": "Revisa todas las palabras que describen al objeto." },
+      { "id": "confunde_verbo", "description": "Confundir verbos parecidos (open/close).", "tip": "Repasa los verbos de acción con gestos." }
+    ],
+    "scaffolds": ["¿Cuál es el verbo (la acción)?", "¿Sobre qué objeto?", "¿Qué palabras describen ese objeto?"] },
+
+  { "skillId": "cie.cadenas_alimentarias", "title": "¿Quién se come a quién?", "keyIdea": "La energía pasa de los productores (plantas, algas) a los consumidores. Las flechas de una cadena apuntan hacia quien come.",
+    "examples": [
+      { "problem": "Cadena: alga → krill → ballena. ¿Quién es el productor?", "solution": "El alga produce su alimento con la luz del sol: es el productor." },
+      { "problem": "Si desaparece el krill, ¿qué le pasa a la ballena?", "solution": "La ballena pierde su alimento y su población podría disminuir." }
+    ],
+    "commonErrors": [
+      { "id": "flecha_invertida", "description": "Leer la flecha como «come a» en vez de «es comido por».", "tip": "La flecha muestra hacia dónde va la energía: hacia quien come." },
+      { "id": "planta_consumidor", "description": "Creer que las plantas obtienen su alimento del suelo.", "tip": "Las plantas fabrican su alimento con la luz del sol." }
+    ],
+    "scaffolds": ["¿Quién fabrica su propio alimento?", "Sigue las flechas: ¿hacia dónde va la energía?", "¿Qué pasa si se quita un eslabón?"] },
+
+  { "skillId": "cie.estados_materia", "title": "Sólido, líquido y gas", "keyIdea": "Al calentar o enfriar, la materia puede cambiar de estado: fusión, solidificación, evaporación y condensación.",
+    "examples": [
+      { "problem": "Un helado al sol se derrite. ¿Qué cambio de estado es?", "solution": "Pasa de sólido a líquido por calor: fusión." },
+      { "problem": "Se forman gotitas en el exterior de un vaso con hielo. ¿Por qué?", "solution": "El vapor de agua del aire se enfría al tocar el vaso y pasa a líquido: condensación." }
+    ],
+    "commonErrors": [
+      { "id": "condensacion_evaporacion", "description": "Confundir condensación con evaporación.", "tip": "Evaporar: líquido a gas (calor). Condensar: gas a líquido (frío)." },
+      { "id": "agua_atraviesa_vaso", "description": "Creer que el agua del vaso atraviesa el vidrio.", "tip": "El agua de afuera viene del aire, no del interior del vaso." }
+    ],
+    "scaffolds": ["¿En qué estado estaba al principio?", "¿Se calentó o se enfrió?", "¿En qué estado quedó?"] },
+
+  { "skillId": "cie.variables", "title": "Experimentos justos", "keyIdea": "En un experimento justo cambias una sola variable, mides otra y mantienes todo lo demás igual.",
+    "examples": [
+      { "problem": "Quieres saber si la luz afecta el crecimiento de porotos. ¿Qué cambias y qué mides?", "solution": "Cambias la cantidad de luz; mides la altura de las plantas. Agua, tierra y tipo de semilla se mantienen iguales." },
+      { "problem": "Ana prueba dos pelotas distintas lanzándolas desde alturas distintas. ¿Es justo?", "solution": "No: cambió dos cosas a la vez (pelota y altura). No sabrá cuál causó la diferencia." }
+    ],
+    "commonErrors": [
+      { "id": "dos_variables", "description": "Cambiar más de una variable a la vez.", "tip": "Pregúntate: si el resultado cambia, ¿sabré por qué?" },
+      { "id": "confunde_medida", "description": "Confundir lo que se cambia con lo que se mide.", "tip": "Lo que mides es el resultado que observas al final." }
+    ],
+    "scaffolds": ["¿Qué pregunta quiere responder el experimento?", "¿Qué se cambia a propósito?", "¿Qué se mide y qué debe quedar igual?"] },
+
+  { "skillId": "cie.tablas_graficos", "title": "Los datos hablan", "keyIdea": "Para leer un gráfico, mira primero el título y los ejes; luego busca el dato o la tendencia que pide la pregunta.",
+    "examples": [
+      { "problem": "Tabla: lunes 12 °C, martes 15 °C, miércoles 9 °C. ¿Qué día fue más frío?", "solution": "El menor valor es 9 °C: miércoles." },
+      { "problem": "Un gráfico muestra que la altura de una planta sube cada semana. ¿Qué tendencia hay?", "solution": "La altura aumenta con el tiempo." }
+    ],
+    "commonErrors": [
+      { "id": "lee_eje_equivocado", "description": "Leer el valor en el eje equivocado.", "tip": "Sigue la línea desde el punto hasta cada eje." },
+      { "id": "conclusion_sin_datos", "description": "Concluir algo que los datos no muestran.", "tip": "Toda conclusión debe apoyarse en un número de la tabla o del gráfico." }
+    ],
+    "scaffolds": ["Lee el título y los ejes.", "Ubica el dato que pide la pregunta.", "¿Qué número respalda tu respuesta?"] }
+]
