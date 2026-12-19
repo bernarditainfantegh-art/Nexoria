@@ -1,4 +1,4 @@
-import { OBSTACLES, WALK_AREAS, type Circle, type WalkArea } from "./layout";
+import { OBSTACLES, RECT_OBSTACLES, WALK_AREAS, type Circle, type RectObstacle, type WalkArea } from "./layout";
 
 /**
  * Movimiento del jugador: lógica pura (sin Three.js) para poder probarla.
@@ -53,12 +53,15 @@ export function groundHeight(x: number, z: number, areas: readonly WalkArea[] = 
   return best;
 }
 
-function blocked(x: number, z: number, obstacles: readonly Circle[]): boolean {
-  return obstacles.some((o) => Math.hypot(x - o.x, z - o.z) < o.r + PLAYER_RADIUS);
+function blocked(x: number, z: number, obstacles: readonly Circle[], rects: readonly RectObstacle[]): boolean {
+  return (
+    obstacles.some((o) => Math.hypot(x - o.x, z - o.z) < o.r + PLAYER_RADIUS) ||
+    rects.some((r) => Math.abs(x - r.x) < r.hx + PLAYER_RADIUS && Math.abs(z - r.z) < r.hz + PLAYER_RADIUS)
+  );
 }
 
-function walkable(x: number, z: number, areas: readonly WalkArea[], obstacles: readonly Circle[]): boolean {
-  return groundHeight(x, z, areas) !== undefined && !blocked(x, z, obstacles);
+function walkable(x: number, z: number, areas: readonly WalkArea[], obstacles: readonly Circle[], rects: readonly RectObstacle[]): boolean {
+  return groundHeight(x, z, areas) !== undefined && !blocked(x, z, obstacles, rects);
 }
 
 export function stepPlayer(
@@ -67,6 +70,7 @@ export function stepPlayer(
   dt: number,
   areas: readonly WalkArea[] = WALK_AREAS,
   obstacles: readonly Circle[] = OBSTACLES,
+  rects: readonly RectObstacle[] = RECT_OBSTACLES,
 ): PlayerState {
   const step = Math.min(dt, 1 / 20); // evita saltos grandes si la pestaña se pausa
   const len = Math.hypot(input.dx, input.dz);
@@ -79,12 +83,12 @@ export function stepPlayer(
   const nx = x + dirX * speed * step;
   const nz = z + dirZ * speed * step;
   // Deslizar contra bordes y obstáculos: probar el movimiento completo y luego cada eje.
-  if (walkable(nx, nz, areas, obstacles)) {
+  if (walkable(nx, nz, areas, obstacles, rects)) {
     x = nx;
     z = nz;
-  } else if (walkable(nx, z, areas, obstacles)) {
+  } else if (walkable(nx, z, areas, obstacles, rects)) {
     x = nx;
-  } else if (walkable(x, nz, areas, obstacles)) {
+  } else if (walkable(x, nz, areas, obstacles, rects)) {
     z = nz;
   }
   const moved = Math.hypot(x - p.x, z - p.z) / step;
@@ -124,4 +128,9 @@ export function cameraRelative(forward: number, right: number, cameraYaw: number
   const sin = Math.sin(cameraYaw);
   const cos = Math.cos(cameraYaw);
   return { dx: right * cos - forward * sin, dz: -forward * cos - right * sin };
+}
+
+/** ¿Está el jugador dentro de un disparador circular? */
+export function inTrigger(p: { x: number; z: number }, t: { x: number; z: number; r: number }): boolean {
+  return Math.hypot(p.x - t.x, p.z - t.z) <= t.r;
 }

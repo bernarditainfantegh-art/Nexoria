@@ -3,17 +3,30 @@ import { useEffect, useMemo, useState } from "react";
 import { localSaveStore, newSave, type SaveData, type Settings } from "./state/save";
 import { AvatarCreator } from "./ui/AvatarCreator";
 import { TitleScreen } from "./ui/TitleScreen";
+import { LibraryScreen } from "./ui/LibraryScreen";
 import { hasWebGL } from "./ui/webgl";
 import { WorldScreen } from "./ui/WorldScreen";
+import { LIBRARY_EXIT } from "./world/layout";
 
-type Screen = "inicio" | "avatar" | "mundo";
+type Screen = "inicio" | "avatar" | "mundo" | "biblioteca";
 
 export function App() {
   const store = useMemo(() => localSaveStore(window.localStorage), []);
   const prefersReduced = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   const [save, setSave] = useState<SaveData | undefined>(() => store.load());
-  const [screen, setScreen] = useState<Screen>("inicio");
+  // Solo en desarrollo: #dev=biblioteca o #dev=plaza-biblioteca abren esas vistas directo (capturas y pruebas).
+  const devParams = import.meta.env.DEV ? new URLSearchParams(window.location.hash.slice(1)) : null;
+  const devJump = devParams?.get("dev") ?? null;
+  const devStart =
+    devParams?.has("x") && devParams.has("z")
+      ? { x: Number(devParams.get("x")), z: Number(devParams.get("z")), facing: Number(devParams.get("f") ?? 0) }
+      : undefined;
+  const [screen, setScreen] = useState<Screen>(() =>
+    devJump === "biblioteca" ? "biblioteca" : devJump === "plaza-biblioteca" || devJump === "plaza" ? "mundo" : "inicio",
+  );
   const webgl = useMemo(hasWebGL, []);
+  /** Al salir de la biblioteca se vuelve al camino, fuera de la zona de entrada. */
+  const [fromLibrary, setFromLibrary] = useState(devJump === "plaza-biblioteca");
 
   const settings: Settings = save?.settings ?? { reducedMotion: prefersReduced, textScale: 1, quality: "alta" };
   useEffect(() => {
@@ -24,6 +37,14 @@ export function App() {
     setSave(next);
     store.save(next);
   };
+  /** Actualización parcial basada en el último estado (varias en el mismo instante no se pisan). */
+  const patch = (p: Partial<SaveData>) =>
+    setSave((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, ...p };
+      store.save(next);
+      return next;
+    });
 
   if (!webgl) {
     return (
@@ -52,16 +73,38 @@ export function App() {
     );
   }
 
+  if (screen === "biblioteca" && save) {
+    return (
+      <LibraryScreen
+        avatar={save.avatar}
+        learner={save.learner}
+        wallet={save.wallet}
+        missions={save.missions}
+        reducedMotion={save.settings.reducedMotion}
+        onUpdate={patch}
+        onExit={() => {
+          setFromLibrary(true);
+          setScreen("mundo");
+        }}
+      />
+    );
+  }
+
   if (screen === "mundo" && save) {
     return (
       <WorldScreen
+        start={fromLibrary ? LIBRARY_EXIT : devStart}
+        onEnterLibrary={() => setScreen("biblioteca")}
         avatar={save.avatar}
         alias={save.alias}
         wallet={save.wallet}
         settings={save.settings}
         onEditAvatar={() => setScreen("avatar")}
         onSettings={(s) => persist({ ...save, settings: s })}
-        onExit={() => setScreen("inicio")}
+        onExit={() => {
+          setFromLibrary(false);
+          setScreen("inicio");
+        }}
       />
     );
   }

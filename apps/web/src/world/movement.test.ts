@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { BRIDGE, ISLANDS, SPAWN, TREE } from "./layout";
-import { cameraRelative, groundHeight, stepPlayer, type MoveInput, type PlayerState } from "./movement";
+import { BRIDGE, ISLANDS, LIBRARY, LIBRARY_EXIT, LIBRARY_TRIGGER, SPAWN, TREE } from "./layout";
+import { cameraRelative, groundHeight, inTrigger, stepPlayer, type MoveInput, type PlayerState } from "./movement";
 
 const start = (): PlayerState => ({ x: SPAWN.x, y: 0, z: SPAWN.z, vy: 0, facing: SPAWN.facing, grounded: true, speed: 0 });
 const walk = (dx: number, dz: number, extra: Partial<MoveInput> = {}): MoveInput => ({ dx, dz, run: false, jump: false, ...extra });
@@ -61,5 +61,16 @@ describe("movimiento en la plaza", () => {
     const r = cameraRelative(0, 1, Math.PI / 2);
     expect(r.dx).toBeCloseTo(0);
     expect(r.dz).toBeCloseTo(-1);
+  });
+
+  it("la biblioteca es sólida, su escalera es accesible y la salida queda fuera del disparador", () => {
+    // Caminar hacia la fachada desde el frente: se detiene antes del muro.
+    let p: PlayerState = { ...start(), x: LIBRARY.x, z: LIBRARY_TRIGGER.z + 2 };
+    p = run(p, walk(0, -1), 4);
+    expect(p.z).toBeGreaterThan(LIBRARY.z + LIBRARY.hz - 1);
+    expect(inTrigger(p, LIBRARY_TRIGGER)).toBe(true);
+    expect(groundHeight(LIBRARY_TRIGGER.x, LIBRARY_TRIGGER.z)).toBeDefined();
+    expect(inTrigger(LIBRARY_EXIT, LIBRARY_TRIGGER)).toBe(false);
+    expect(groundHeight(LIBRARY_EXIT.x, LIBRARY_EXIT.z)).toBeDefined();
   });
 });

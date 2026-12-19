@@ -11,6 +11,13 @@ export interface Circle {
   r: number;
 }
 
+export interface RectObstacle {
+  x: number;
+  z: number;
+  hx: number;
+  hz: number;
+}
+
 export interface WalkArea {
   kind: "circle" | "rect";
   /** circle: centro y radio. rect: centro, medio ancho (hx) y medio largo (hz). */
@@ -35,7 +42,24 @@ export const ISLANDS = {
 export const BRIDGE = { x: 0, z: 35.5, hx: 2.4, hz: 9.5, height: 0, arch: 1.1 };
 
 export const PLAZA = { x: 0, z: -2, r: 10.5 };
-export const TREE = { x: 0, z: -14, trunkR: 2.6 };
+/** Gran Árbol (Arbol.glb, 13 u de alto). Mira hacia +Z, hacia el puente. */
+export const TREE = { x: 0, z: -17.5, trunkR: 3.2, height: 13 };
+
+/**
+ * Biblioteca del Conocimiento (Biblioteca.glb, 9 u de alto, 9,9 × 9,2 de base).
+ * Junto al sendero que va del puente a la plaza; mira hacia +Z.
+ */
+// Escala 1,3: la puerta queda más alta que los personajes (modelo original de 9 m → 11,7 m, bajo el Árbol de 13 m).
+export const LIBRARY = { x: -11.5, z: 14.5, scale: 1.3, hx: 6.4, hz: 5.6, height: 11.7 };
+
+/** Disparador delante de la escalera de la biblioteca. */
+export const LIBRARY_TRIGGER = { x: LIBRARY.x, z: LIBRARY.z + LIBRARY.hz + 1.6, r: 2.2 };
+
+/** Punto del sendero al que vuelve el jugador al salir (fuera del disparador). */
+export const LIBRARY_EXIT = { x: -3.2, z: LIBRARY_TRIGGER.z + 1.5, facing: Math.PI / 2 };
+
+/** Sendero empedrado del camino principal a la escalera. */
+export const LIBRARY_PATH = { x: (LIBRARY.x + 2.3) / 2, z: LIBRARY_TRIGGER.z, hx: Math.abs(LIBRARY.x - 2.3) / 2, hz: 1.3 };
 
 export const WALK_AREAS: WalkArea[] = [
   { kind: "circle", x: ISLANDS.central.x, z: ISLANDS.central.z, r: ISLANDS.central.r - 1.2, height: 0 },
@@ -70,9 +94,14 @@ export const LANTERNS: { x: number; z: number }[] = [
 
 /** Obstáculos circulares (tronco, mesetas, faroles, bancas…). */
 export const OBSTACLES: Circle[] = [
-  { x: TREE.x, z: TREE.z, r: TREE.trunkR + 0.6 },
+  { x: TREE.x, z: TREE.z, r: TREE.trunkR + 0.4 },
   ...PLATEAUS.map((p) => ({ x: p.x, z: p.z, r: p.r + 0.3 })),
   ...LANTERNS.filter((l) => l.z < 26 || l.z > 45).map((l) => ({ x: l.x, z: l.z, r: 0.35 })),
+];
+
+export const RECT_OBSTACLES: RectObstacle[] = [
+  // Cuerpo de la biblioteca (la escalera delantera queda libre para acercarse).
+  { x: LIBRARY.x, z: LIBRARY.z - 0.4, hx: LIBRARY.hx - 0.2, hz: LIBRARY.hz - 0.4 },
 ];
 
 export const SPAWN = { x: 0, z: 50, facing: Math.PI };

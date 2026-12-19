@@ -1,4 +1,12 @@
-import { createWallet, sanitizeAvatar, type AvatarConfig, type CatalogItem, type Wallet } from "@nexoria/game-core";
+import {
+  createLearnerState,
+  createWallet,
+  sanitizeAvatar,
+  type AvatarConfig,
+  type CatalogItem,
+  type LearnerState,
+  type Wallet,
+} from "@nexoria/game-core";
 
 /**
  * Partida LOCAL de demostración (sección 12): se guarda en este navegador y no
@@ -21,6 +29,19 @@ export interface SaveData {
   avatarCreated: boolean;
   wallet: Wallet;
   settings: Settings;
+  /** Estado del motor adaptativo (niveles individuales por habilidad). */
+  learner: LearnerState;
+  /** Misiones de biblioteca iniciadas: da el id único de cada recompensa. */
+  missions: number;
+}
+
+/** Curso declarado por defecto en la demo; la ubicación inicial ajusta el nivel real. */
+export const DEMO_GRADE = 6;
+
+function validLearner(l: unknown): l is LearnerState {
+  if (!l || typeof l !== "object") return false;
+  const o = l as Partial<LearnerState>;
+  return typeof o.skills === "object" && o.skills !== null && typeof o.placement === "object" && o.placement !== null;
 }
 
 export interface SaveStore {
@@ -48,6 +69,8 @@ export function newSave(alias: string, avatar: AvatarConfig, prefersReducedMotio
     avatarCreated: false,
     wallet: createWallet("local", STARTER_CATALOG),
     settings: { ...DEFAULT_SETTINGS, reducedMotion: prefersReducedMotion },
+    learner: createLearnerState("local", DEMO_GRADE),
+    missions: 0,
   };
 }
 
@@ -69,6 +92,9 @@ export function parseSave(raw: string | null): SaveData | undefined {
         textScale: ([1, 1.15, 1.3] as const).includes(s.textScale) ? s.textScale : 1,
         quality: s.quality === "reducida" ? "reducida" : "alta",
       },
+      // Partidas anteriores a la biblioteca: se crea el estado de aprendizaje.
+      learner: validLearner(d.learner) ? d.learner : createLearnerState("local", DEMO_GRADE),
+      missions: Number.isInteger(d.missions) && (d.missions as number) >= 0 ? (d.missions as number) : 0,
     };
   } catch {
     return undefined;

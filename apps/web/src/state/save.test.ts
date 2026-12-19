@@ -26,4 +26,12 @@ describe("partida local", () => {
     expect(tampered.avatar.hairStyle).toBe(DEFAULT_AVATAR.hairStyle);
     expect(tampered.settings.textScale).toBe(1);
   });
+  it("una partida antigua sin aprendizaje recibe un estado nuevo", () => {
+    const s = newSave("x", DEFAULT_AVATAR) as Partial<ReturnType<typeof newSave>>;
+    delete s.learner;
+    delete s.missions;
+    const back = parseSave(JSON.stringify(s))!;
+    expect(back.learner.skills).toEqual({});
+    expect(back.missions).toBe(0);
+  });
 });

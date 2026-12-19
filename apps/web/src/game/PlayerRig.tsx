@@ -4,7 +4,7 @@ import { useRef } from "react";
 import * as THREE from "three";
 import { Avatar, type AvatarMotion } from "../three/Avatar";
 import { FollowingFox } from "../three/Fox";
-import { OBSTACLES, SPAWN } from "../world/layout";
+import { OBSTACLES, RECT_OBSTACLES, SPAWN } from "../world/layout";
 import { cameraRelative, stepPlayer, type PlayerState } from "../world/movement";
 import { controls, readMovement } from "./input";
 
@@ -12,19 +12,32 @@ import { controls, readMovement } from "./input";
  * Jugador en tercera persona: integra controles, movimiento, animación del
  * avatar, la mascota que lo sigue y una cámara con zoom y anti-colisión.
  */
-export function PlayerRig({ avatar, still, onMove }: { avatar: AvatarConfig; still: boolean; onMove?: (p: PlayerState) => void }) {
+/** Giro de cámara limitado: los modelos solo tienen pintada la fachada (ver Models.tsx). */
+export const CAMERA_YAW_LIMIT = 0.6;
+
+export function PlayerRig({
+  avatar,
+  still,
+  onMove,
+  start = SPAWN,
+}: {
+  avatar: AvatarConfig;
+  still: boolean;
+  onMove?: (p: PlayerState) => void;
+  start?: { x: number; z: number; facing: number };
+}) {
   const { camera } = useThree();
   const group = useRef<THREE.Group>(null);
-  const player = useRef<PlayerState>({ x: SPAWN.x, y: 0, z: SPAWN.z, vy: 0, facing: SPAWN.facing, grounded: true, speed: 0 });
+  const player = useRef<PlayerState>({ x: start.x, y: 0, z: start.z, vy: 0, facing: start.facing, grounded: true, speed: 0 });
   const motion = useRef<AvatarMotion>({ speed: 0, grounded: true });
   const cam = useRef({ yaw: 0, pitch: 0.24, dist: 7.5 });
-  const smoothed = useRef(new THREE.Vector3(SPAWN.x, 1.4, SPAWN.z + 7));
+  const smoothed = useRef(new THREE.Vector3(start.x, 3, start.z + 7.5));
   const frames = useRef(0);
 
   useFrame((_, dt) => {
     const m = readMovement();
     const c = cam.current;
-    c.yaw += controls.yawDelta + m.turn * dt * 2.2;
+    c.yaw = THREE.MathUtils.clamp(c.yaw + controls.yawDelta + m.turn * dt * 1.6, -CAMERA_YAW_LIMIT, CAMERA_YAW_LIMIT);
     c.pitch = THREE.MathUtils.clamp(c.pitch + controls.pitchDelta, 0.08, 1.0);
     c.dist = THREE.MathUtils.clamp(c.dist + controls.zoomDelta, 4, 13);
     controls.yawDelta = 0;
@@ -55,7 +68,10 @@ export function PlayerRig({ avatar, still, onMove }: { avatar: AvatarConfig; sti
         target.z + Math.cos(c.yaw) * Math.cos(c.pitch) * dist,
       );
     let goal = desired();
-    for (let i = 0; i < 8 && OBSTACLES.some((o) => o.r > 1 && Math.hypot(goal.x - o.x, goal.z - o.z) < o.r + 0.3 && goal.y < 6); i++) {
+    const insideSolid = (g: THREE.Vector3) =>
+      (OBSTACLES.some((o) => o.r > 1 && Math.hypot(g.x - o.x, g.z - o.z) < o.r + 0.3) && g.y < 8) ||
+      RECT_OBSTACLES.some((r) => Math.abs(g.x - r.x) < r.hx + 0.3 && Math.abs(g.z - r.z) < r.hz + 0.3 && g.y < 9);
+    for (let i = 0; i < 8 && insideSolid(goal); i++) {
       dist *= 0.8;
       goal = desired();
     }
@@ -69,7 +85,7 @@ export function PlayerRig({ avatar, still, onMove }: { avatar: AvatarConfig; sti
 
   return (
     <>
-      <group ref={group} position={[SPAWN.x, 0, SPAWN.z]} rotation={[0, SPAWN.facing, 0]}>
+      <group ref={group} position={[start.x, 0, start.z]} rotation={[0, start.facing, 0]}>
         <Avatar config={avatar} motion={motion} idleSway={!still} />
       </group>
       <FollowingFox target={player} still={still} />

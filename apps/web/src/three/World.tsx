@@ -9,12 +9,15 @@ import {
   HOUSES,
   ISLANDS,
   LANTERNS,
+  LIBRARY,
+  LIBRARY_PATH,
   PLATEAUS,
   PLAZA,
   TREE,
   WATER_LEVEL,
 } from "../world/layout";
 import { mat, PALETTE } from "./materials";
+import { GreatTreeModel, LibraryModel } from "./Models";
 
 /**
  * Plaza central de NEXORIA construida por código (piezas PROVISIONALES con
@@ -51,23 +54,27 @@ export function Sky() {
 }
 
 export function Lights({ shadows }: { shadows: boolean }) {
+  // Luz de tarde dorada: sol cálido bajo, relleno durazno y cielo turquesa suave.
   return (
     <>
-      <hemisphereLight args={["#fff2d8", "#5fb7a7", 1.15]} />
+      <hemisphereLight args={["#ffe6c4", "#6fae98", 0.95]} />
       <directionalLight
-        position={[30, 45, 25]}
-        intensity={2.1}
-        color="#fff1d6"
+        position={[38, 34, 30]}
+        intensity={2.4}
+        color="#ffd09a"
         castShadow={shadows}
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-45}
-        shadow-camera-right={45}
-        shadow-camera-top={45}
-        shadow-camera-bottom={-45}
+        shadow-camera-left={-40}
+        shadow-camera-right={40}
+        shadow-camera-top={40}
+        shadow-camera-bottom={-40}
         shadow-camera-far={140}
-        shadow-bias={-0.0005}
+        shadow-bias={-0.0004}
+        shadow-radius={6}
+        shadow-blurSamples={12}
       />
-      <fog attach="fog" args={["#ffe1c4", 70, 230]} />
+      <directionalLight position={[-30, 18, -20]} intensity={0.45} color="#ffb9a0" />
+      <fog attach="fog" args={["#ffdcbc", 70, 230]} />
     </>
   );
 }
@@ -232,6 +239,14 @@ function PathToBridge() {
   );
 }
 
+function LibraryPath() {
+  return (
+    <mesh receiveShadow material={mat(PALETTE.piedra)} position={[LIBRARY_PATH.x, 0.05, LIBRARY_PATH.z]}>
+      <boxGeometry args={[LIBRARY_PATH.hx * 2, 0.1, LIBRARY_PATH.hz * 2]} />
+    </mesh>
+  );
+}
+
 // ------------------------------------------------------------------ puente
 
 function bridgeY(z: number) {
@@ -299,130 +314,6 @@ function Lanterns() {
           </group>
         );
       })}
-    </group>
-  );
-}
-
-// ------------------------------------------------------------------ gran árbol
-
-function GreatTree({ still }: { still: boolean }) {
-  const canopy = useMemo(() => {
-    const rng = createRng("arbol");
-    const list: { p: [number, number, number]; r: number; c: string }[] = [];
-    const colors = ["#b48be0", "#c7a2ee", "#a77ad6", "#d6b8f5", "#9f71cf"];
-    for (let i = 0; i < 70; i++) {
-      const a = rng.next() * Math.PI * 2;
-      const rad = Math.sqrt(rng.next()) * 9.5;
-      const y = 13 + (1 - rad / 9.5) * 3.2 + rng.next() * 2 - 1;
-      list.push({ p: [Math.cos(a) * rad, y, Math.sin(a) * rad], r: 2 + rng.next() * 1.6, c: rng.pick(colors) });
-    }
-    return list;
-  }, []);
-  const lanterns = useMemo(() => {
-    const rng = createRng("farolillos");
-    return Array.from({ length: 10 }, () => {
-      const a = rng.next() * Math.PI * 2;
-      const rad = 4 + rng.next() * 5;
-      return [Math.cos(a) * rad, 9.8 + rng.next() * 1.4, Math.sin(a) * rad] as [number, number, number];
-    });
-  }, []);
-  const petals = useRef<THREE.Group>(null);
-  useFrame((state) => {
-    if (still || !petals.current) return;
-    petals.current.rotation.y = state.clock.elapsedTime * 0.05;
-  });
-  const roots = [0, 1, 2, 3, 4, 5, 6].map((i) => (i / 7) * Math.PI * 2 + 0.3);
-  const branches = [
-    { a: 0.4, tilt: 0.9, len: 7 },
-    { a: 2.0, tilt: 0.85, len: 6.5 },
-    { a: 3.5, tilt: 0.95, len: 7 },
-    { a: 5.0, tilt: 0.8, len: 6 },
-    { a: 1.2, tilt: 0.4, len: 5 },
-  ];
-  return (
-    <group position={[TREE.x, 0, TREE.z]}>
-      {/* tronco */}
-      <mesh castShadow receiveShadow material={mat(PALETTE.corteza, { roughness: 0.95 })} position={[0, 4.5, 0]}>
-        <cylinderGeometry args={[1.6, TREE.trunkR, 9, 16, 4]} />
-      </mesh>
-      {roots.map((a, i) => (
-        <mesh key={i} castShadow material={mat(PALETTE.corteza, { roughness: 0.95 })} position={[Math.cos(a) * 2.6, 0.5, Math.sin(a) * 2.6]} rotation={[Math.sin(a) * 1.1, 0, -Math.cos(a) * 1.1]}>
-          <capsuleGeometry args={[0.55, 2.2, 4, 8]} />
-        </mesh>
-      ))}
-      {branches.map((b, i) => (
-        <group key={i} position={[0, 8.2, 0]} rotation={[0, b.a, 0]}>
-          <mesh castShadow material={mat(PALETTE.corteza, { roughness: 0.95 })} rotation={[0, 0, -b.tilt]} position={[Math.sin(b.tilt) * b.len * 0.5, Math.cos(b.tilt) * b.len * 0.5, 0]}>
-            <cylinderGeometry args={[0.35, 0.8, b.len, 10]} />
-          </mesh>
-        </group>
-      ))}
-      {/* vetas luminosas */}
-      {[0.6, 2.4, 4.3].map((a, i) => (
-        <mesh key={i} material={mat("#ffd27a", { emissive: "#ffb84d", emissiveIntensity: 1.6 })} position={[Math.cos(a) * 2.05, 3.5, Math.sin(a) * 2.05]} rotation={[0, -a, 0.15]}>
-          <capsuleGeometry args={[0.06, 5.5, 4, 6]} />
-        </mesh>
-      ))}
-      {/* puerta */}
-      <group position={[0, 0, TREE.trunkR - 0.25]}>
-        <mesh material={mat("#5a3a24")} position={[0, 1.2, 0]}>
-          <boxGeometry args={[1.6, 2.4, 0.3]} />
-        </mesh>
-        <mesh material={mat("#5a3a24")} position={[0, 2.4, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.8, 0.8, 0.3, 20, 1, false, 0, Math.PI]} />
-        </mesh>
-        <mesh material={mat("#ffd98a", { emissive: "#ffb347", emissiveIntensity: 1.2 })} position={[0, 1.6, 0.16]}>
-          <circleGeometry args={[0.28, 16]} />
-        </mesh>
-      </group>
-      {/* copa */}
-      <Instances limit={canopy.length} castShadow>
-        <icosahedronGeometry args={[1, 2]} />
-        <meshStandardMaterial roughness={0.9} />
-        {canopy.map((c, i) => (
-          <Instance key={i} position={c.p} scale={c.r} color={c.c} />
-        ))}
-      </Instances>
-      {/* farolillos colgantes */}
-      <group ref={petals}>
-        {lanterns.map((p, i) => (
-          <group key={i} position={p}>
-            <mesh material={mat("#3d2b1f")} position={[0, 0.8, 0]}>
-              <cylinderGeometry args={[0.015, 0.015, 1.4, 4]} />
-            </mesh>
-            <mesh material={mat("#ffe0a0", { emissive: "#ffb347", emissiveIntensity: 2.4 })}>
-              <sphereGeometry args={[0.28, 12, 10]} />
-            </mesh>
-          </group>
-        ))}
-      </group>
-      {/* estandartes */}
-      {[-1, 1].map((s) => (
-        <group key={s} position={[s * 4.2, 8.2, 2.5]}>
-          <mesh material={mat(PALETTE.turquesaOscuro)} position={[0, -1.3, 0]}>
-            <planeGeometry args={[1, 2.6]} />
-            <meshStandardMaterial color={PALETTE.turquesaOscuro} side={THREE.DoubleSide} />
-          </mesh>
-          <mesh material={mat(PALETTE.oro, { metalness: 0.4, roughness: 0.4 })} position={[0, -1.1, 0.02]} rotation={[0, 0, Math.PI / 4]}>
-            <planeGeometry args={[0.35, 0.35]} />
-          </mesh>
-        </group>
-      ))}
-      {/* casa del árbol */}
-      <group position={[5.5, 9.2, 2]} rotation={[0, -0.5, 0]}>
-        <mesh castShadow material={mat("#e8cfa6")}>
-          <boxGeometry args={[2.2, 1.6, 1.8]} />
-        </mesh>
-        <mesh castShadow material={mat(PALETTE.turquesaOscuro)} position={[0, 1.25, 0]} rotation={[0, Math.PI / 4, 0]}>
-          <coneGeometry args={[1.85, 1.1, 4]} />
-        </mesh>
-        <mesh material={mat("#ffd98a", { emissive: "#ffb347", emissiveIntensity: 1.5 })} position={[0, 0, 0.91]}>
-          <planeGeometry args={[0.6, 0.6]} />
-        </mesh>
-        <mesh material={mat(PALETTE.madera)} position={[0, -0.9, 0.3]}>
-          <boxGeometry args={[2.8, 0.15, 2.6]} />
-        </mesh>
-      </group>
     </group>
   );
 }
@@ -552,7 +443,10 @@ function Vegetation() {
     const free = (x: number, z: number) =>
       Math.hypot(x - PLAZA.x, z - PLAZA.z) > PLAZA.r + 1.4 &&
       Math.abs(x) > 3.4 &&
-      Math.hypot(x - TREE.x, z - TREE.z) > TREE.trunkR + 2.5 &&
+      Math.hypot(x - TREE.x, z - TREE.z) > 7.5 &&
+      !(Math.abs(x - LIBRARY.x) < LIBRARY.hx + 2 && Math.abs(z - LIBRARY.z) < LIBRARY.hz + 3.2) &&
+      // Camino a la biblioteca despejado (sin arbustos sobre las piedras).
+      !(Math.abs(x - LIBRARY_PATH.x) < LIBRARY_PATH.hx + 1.4 && Math.abs(z - LIBRARY_PATH.z) < LIBRARY_PATH.hz + 1.6) &&
       PLATEAUS.every((p) => Math.hypot(x - p.x, z - p.z) > p.r + 0.8);
     const flowers: { p: [number, number, number]; c: string; s: number }[] = [];
     const bushes: { p: [number, number, number]; s: number; c: string }[] = [];
@@ -632,7 +526,9 @@ export function World({ still = false, shadows = true }: { still?: boolean; shad
       <PathToBridge />
       <Bridge />
       <Lanterns />
-      <GreatTree still={still} />
+      <GreatTreeModel />
+      <LibraryModel />
+      <LibraryPath />
       <Plateaus still={still} />
       <FloatingIslands still={still} />
       <Vegetation />

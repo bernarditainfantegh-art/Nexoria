@@ -46,6 +46,16 @@ Todo está en estado **borrador piloto**: no revisado por una persona y sin cód
 - HUD: alias, nivel y XP, monedas y cristales reales de la billetera, menú con ajustes (reducir movimiento, tamaño de texto, calidad).
 - Todos los modelos son piezas PROVISIONALES hechas por código; se reemplazan por arte final sin cambiar la lógica.
 
+### Recursos originales «Nexoria-ambiente» (2026-12-19, rama de trabajo)
+- Gran Árbol (`Arbol.glb`, 13 m) al final del puente, en el extremo norte de la plaza, reemplaza al árbol por código.
+- Biblioteca (`Biblioteca.glb`, escalada ×1,3 para que la puerta supere a los personajes) junto al sendero, con colisión rectangular propia y sendero empedrado hasta la escalera.
+- Texturas pintadas mostradas sin luz extra; luz cálida, sombras suaves (VSM) y cámara frontal con giro limitado (±0,6 rad).
+- Zona «Entrar a la biblioteca» frente a la escalera (botón y tecla Enter); al salir el jugador vuelve al camino, fuera de la zona.
+- Biblioteca 2D: `Interior.png` de fondo con botón «Abrir libro» sobre el libro; Lenguaje, Matemática, Inglés y Ciencias con el motor adaptativo (ubicación inicial y luego práctica al nivel individual), pista, un reintento, explicación y omisión sin castigo. Misión de 5 desafíos; recompensa con `txId` único por misión (nunca se paga dos veces) desde 3 respuestas.
+- El estado de aprendizaje y el contador de misiones se guardan en la partida local; partidas antiguas se migran solas.
+- Sala 3D (`Sala.glb`) EXPERIMENTAL: se descarga solo al abrirla; vistas superior inclinada e interior, sin caminar todavía. Observado: el pedestal central es más alto que los personajes y el mobiliario tiene poco detalle.
+- Inventario de licencias en `assets/LICENCIAS.md` (permisos de Meshy pendientes).
+
 ## Pendiente (siguiente)
 1. Completar ítems de Lenguaje, Inglés y Ciencias hasta 12 por habilidad (96 más), con revisión humana.
 2. Verificar objetivos OA en curriculumnacional.cl y registrar código, curso, versión y URL.
@@ -57,4 +67,4 @@ Todo está en estado **borrador piloto**: no revisado por una persona y sin cód
 ## Limitaciones conocidas
 - Los umbrales adaptativos son propuestas sin validación pedagógica.
 - Con solo 2 ítems diagnósticos por habilidad en Lenguaje, Inglés y Ciencias, la ubicación inicial de esas materias tiene poca resolución.
-- No hay interfaz ni servidor todavía: nada de esto se puede "jugar" aún en un navegador.
+- No hay servidor todavía: la partida y las recompensas son locales de demostración.

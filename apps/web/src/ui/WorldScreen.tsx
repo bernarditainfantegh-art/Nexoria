@@ -5,7 +5,9 @@ import { attachKeyboard, controls } from "../game/input";
 import { PlayerRig } from "../game/PlayerRig";
 import type { Settings } from "../state/save";
 import { World } from "../three/World";
-import { PLAZA, TREE } from "../world/layout";
+import { LoadingOverlay } from "./LoadingOverlay";
+import { LIBRARY, LIBRARY_TRIGGER, PLAZA, TREE } from "../world/layout";
+import { inTrigger } from "../world/movement";
 
 /** Joystick virtual para pantallas táctiles. */
 function Joystick() {
@@ -72,13 +74,17 @@ function Crystal() {
 
 function hintFor(p: { x: number; z: number } | null): string {
   if (!p) return "Cruza el puente hacia la plaza";
-  if (Math.hypot(p.x - TREE.x, p.z - TREE.z) < 7) return "El Gran Árbol de Nexoria: aquí se abrirán los portales";
+  if (inTrigger(p, LIBRARY_TRIGGER)) return "La Biblioteca de Nexoria";
+  if (Math.hypot(p.x - LIBRARY.x, p.z - LIBRARY.z) < 9) return "La Biblioteca: acércate a la escalera para entrar";
+  if (Math.hypot(p.x - TREE.x, p.z - TREE.z) < 9) return "El Gran Árbol de Nexoria: aquí se abrirán los portales";
   if (Math.hypot(p.x - PLAZA.x, p.z - PLAZA.z) < PLAZA.r) return "Te damos la bienvenida a la Plaza Central. Explora libremente";
   if (p.z > 26) return "Cruza el puente hacia la plaza";
   return "Explora la isla";
 }
 
 export function WorldScreen({
+  start,
+  onEnterLibrary,
   avatar,
   alias,
   wallet,
@@ -87,6 +93,8 @@ export function WorldScreen({
   onSettings,
   onExit,
 }: {
+  start?: { x: number; z: number; facing: number } | undefined;
+  onEnterLibrary: () => void;
   avatar: AvatarConfig;
   alias: string;
   wallet: Wallet;
@@ -100,6 +108,15 @@ export function WorldScreen({
   const [isTouch] = useState(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   useEffect(() => attachKeyboard(), []);
+  const nearLibrary = !!pos && inTrigger(pos, LIBRARY_TRIGGER);
+  useEffect(() => {
+    if (!nearLibrary || menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code === "Enter" || e.code === "KeyF") onEnterLibrary();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [nearLibrary, menuOpen, onEnterLibrary]);
 
   const level = levelForXp(wallet.xp);
   const into = wallet.xp - xpToReachLevel(level);
@@ -127,13 +144,15 @@ export function WorldScreen({
         onPointerCancel={onUp}
         onWheel={(e) => (controls.zoomDelta += e.deltaY * 0.005)}
       >
-        <Canvas className="scene" shadows={settings.quality === "alta"} dpr={settings.quality === "alta" ? [1, 1.75] : [0.75, 1]} camera={{ fov: 55, near: 0.1, far: 800 }}>
+        <Canvas className="scene" shadows={settings.quality === "alta" ? "variance" : false} dpr={settings.quality === "alta" ? [1, 1.75] : [0.75, 1]} camera={{ fov: 55, near: 0.1, far: 800 }}>
           <Suspense fallback={null}>
             <World still={settings.reducedMotion} shadows={settings.quality === "alta"} />
-            <PlayerRig avatar={avatar} still={settings.reducedMotion} onMove={(p) => setPos({ x: p.x, z: p.z })} />
+            <PlayerRig avatar={avatar} still={settings.reducedMotion} {...(start ? { start } : {})} onMove={(p) => setPos({ x: p.x, z: p.z })} />
           </Suspense>
         </Canvas>
       </div>
+
+      <LoadingOverlay label="Preparando la isla…" />
 
       <header className="hud-top">
         <button className="hud-player" onClick={onEditAvatar} aria-label="Editar mi avatar">
@@ -158,6 +177,13 @@ export function WorldScreen({
       </header>
 
       <div className="hud-hint" role="status">{hintFor(pos)}</div>
+
+      {nearLibrary && (
+        <button className="enter-prompt" onClick={onEnterLibrary}>
+          Entrar a la biblioteca
+          {!isTouch && <kbd>Enter</kbd>}
+        </button>
+      )}
 
       {isTouch ? (
         <>
