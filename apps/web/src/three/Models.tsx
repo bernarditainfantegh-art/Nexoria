@@ -12,10 +12,17 @@ import { LIBRARY, TREE } from "../world/layout";
  * se mantiene frontal (giro limitado) hasta tener UV y pintura completas.
  */
 
+/**
+ * Extensión de los modelos: `glb` por defecto. Para hospedajes que no sirven
+ * .glb, `scripts/glb-a-json.mjs` genera glTF embebido con extensión .json y
+ * se compila con VITE_MODEL_EXT=json (el cargador detecta el formato por contenido).
+ */
+const EXT = (import.meta.env.VITE_MODEL_EXT as string | undefined) ?? "glb";
+
 export const MODEL_URLS = {
-  arbol: `${import.meta.env.BASE_URL}models/Arbol.glb`,
-  biblioteca: `${import.meta.env.BASE_URL}models/Biblioteca.glb`,
-  sala: `${import.meta.env.BASE_URL}models/Sala.glb`,
+  arbol: `${import.meta.env.BASE_URL}models/Arbol.${EXT}`,
+  biblioteca: `${import.meta.env.BASE_URL}models/Biblioteca.${EXT}`,
+  sala: `${import.meta.env.BASE_URL}models/Sala.${EXT}`,
 };
 
 /** Clona la escena y convierte materiales con textura pintada en materiales sin luz. */
