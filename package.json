@@ -5,13 +5,16 @@
   "description": "NEXORIA: videojuego web educativo (nombre de trabajo)",
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "scripts": {
-    "typecheck": "tsc -b",
+    "typecheck": "tsc -b && tsc -p apps/web --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "content:validate": "vitest run packages/content"
+    "content:validate": "vitest run packages/content",
+    "dev": "npm run dev -w @nexoria/web",
+    "build": "npm run build -w @nexoria/web"
   },
   "engines": {
     "node": ">=22"

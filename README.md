@@ -21,6 +21,7 @@ Detalle y pendientes en [docs/progreso.md](docs/progreso.md).
 
 ```bash
 npm install
+npm run dev         # abre la demo en http://localhost:5173
 npm test            # pruebas unitarias e integración de reglas
 npm run typecheck   # verificación de tipos
 ```

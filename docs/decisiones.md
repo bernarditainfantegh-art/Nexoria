@@ -27,3 +27,12 @@ Cada juego define `create(seed, dificultad, params)`, `step(estado, entrada)` y 
 
 ## D-007 · Contenido piloto sin códigos OA (2026-12-18)
 No se pudo verificar todavía cada objetivo en curriculumnacional.cl, así que `curriculum.status = "pendiente_verificacion"` y `oa = []`. Todo el contenido redactado con IA queda como borrador piloto. Matemática usa plantillas deterministas probadas contra un cálculo independiente; las otras materias tienen ítems escritos a mano (4 por habilidad por ahora).
+
+## D-008 · Arte provisional por código con React Three Fiber (2026-12-18)
+La app web usa Vite 8, React 19, Three.js 0.187 y React Three Fiber 9 / drei 10. Avatar, mascota y mundo se construyen con geometría y materiales por código, con la paleta y composición de las referencias de la propietaria, hasta decidir el origen del arte final (propio, CC0 o encargado). Fuentes Cinzel y Nunito (OFL 1.1) empaquetadas localmente, sin URLs externas.
+
+## D-009 · Movimiento propio en lugar de motor de física (2026-12-18)
+Para la plaza basta con áreas caminables, obstáculos circulares, gravedad y salto. Se implementó como función pura probada (`apps/web/src/world/movement.ts`) en vez de Rapier, que añadiría WASM y complejidad. Se reevaluará para minijuegos con físicas.
+
+## D-010 · Modelos con luz pintada y biblioteca 2D primero (2026-12-19)
+Los modelos de Meshy traen iluminación pintada en la textura y repiten la cara frontal atrás: se muestran sin luz (MeshBasicMaterial), la cámara se mantiene frontal con giro acotado y las colisiones son formas simples propias, independientes de la malla. La biblioteca usa primero la ilustración `Interior.png` (carga liviana, buena en celulares); la sala 3D queda experimental y se carga solo bajo demanda hasta verificar escala, obstáculos y colisiones.
